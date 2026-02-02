@@ -71,42 +71,26 @@ Order dataset:
 Decide next UI step.
 Return JSON only.
 """
+    print(f"{prompt=}")
 
-    try:
-        resp = client.chat.completions.create(
-            model=MODEL_NAME,
-            messages=[
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": prompt}
-            ],
-            temperature=0.2
-        )
+    resp = client.chat.completions.create(
+        model=MODEL_NAME,
+        messages=[
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": prompt}
+        ],
+        temperature=0.2
+    )
+    print(f"{resp.choices[0].message.content=}")
 
-        raw = resp.choices[0].message.content.strip()
+    raw = resp.choices[0].message.content.strip()
 
-        # --- extract JSON ---
-        start = raw.find("{")
-        end = raw.rfind("}") + 1
+    # --- extract JSON ---
+    start = raw.find("{")
+    end = raw.rfind("}") + 1
 
-        if start == -1:
-            raise ValueError("No JSON found in model output")
+    if start == -1:
+        raise ValueError("No JSON found in model output")
 
-        return json.loads(raw[start:end])
+    return json.loads(raw[start:end])
 
-    except Exception as e:
-        print("Groq UI error:", repr(e))
-
-        # safe fallback UI
-        return {
-            "text": "How can I help you today?",
-            "components": [
-                {
-                    "type": "quick_buttons",
-                    "buttons": [
-                        {"label": "Track Order", "action": "track"},
-                        {"label": "Return Item", "action": "return"},
-                        {"label": "Refund Status", "action": "refund"}
-                    ]
-                }
-            ]
-        }
