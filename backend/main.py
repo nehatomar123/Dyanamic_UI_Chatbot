@@ -2,6 +2,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from llm_engine import get_ui
+from typing import List, Dict
 
 app = FastAPI()
 
@@ -12,11 +13,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-class ChatReq(BaseModel):
+class ChatRequest(BaseModel):
     action: str
 
 @app.post("/chat")
-def chat(req: ChatReq):
+def chat(req: ChatRequest):
     try:
         return get_ui(req.action)
     except Exception as e:

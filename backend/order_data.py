@@ -10,7 +10,7 @@ ORDER_DATA = {
             "customerName": "Kamlendra",
             "orderDate": "2026-01-13T18:30:00.000+00:00",
             "orderAmount": 285.0,
-            "orderStatus": "Delivered",
+            "orderStatus": "in way",
             "paymentType": "Nykaa Wallet",
             "paymentStatus": "SUCCESS",
             "totalRefundAmount": 221.0,
